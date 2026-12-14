@@ -1,0 +1,10 @@
+{
+  "title": "Day8",
+  "subtitle": "{server}",
+  "accent": "#c2410c",
+  "tips": [
+    "Type /help in chat for this server's help.",
+    "Day8 only loads the mods this server needs; your own mods stay untouched.",
+    "The server list and forum are at day8.steelhullstudio.nl."
+  ]
+}

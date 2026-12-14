@@ -1,0 +1,31 @@
+# Day8 server data
+
+The default resources and ready-made settings for a [Day8](https://day8.steelhullstudio.nl) server.
+Day8 is a platform for modded 7 Days to Die servers. Copy this repository next to your 7 Days to Die
+dedicated server, the way FiveM servers start from cfx-server-data.
+
+## Presets
+Pick one, copy it to `day8.cfg` next to the server executable, and change it as you like:
+
+| Preset | What players get |
+|---|---|
+| [`presets/bare.cfg`](presets/bare.cfg) | The map and nothing else: no zombies, animals or traders, no HUD, no inventory windows, one spawn point. A clean start for your own framework or gamemode. |
+| [`presets/default.cfg`](presets/default.cfg) | A normal 7 Days to Die server: the game's own systems, plus the Day8 default resources. |
+
+Gamemodes and frameworks go on top of one of these. Outpost Roleplay (ORP), for example, starts from the
+bare preset and brings its own HUD and systems.
+
+## Default resources (`resources/[d8]`)
+| Resource | What it does |
+|---|---|
+| `d8-welcome` | Welcome message and `/help`. Change the texts with `set d8_welcome "..."` and `set d8_help "..."`. |
+| `d8-loadscreen` | The Day8 loading screen with your server name and tips (`loadscreen/config.json`). |
+
+Resource names starting with `d8-` are reserved for official Day8 resources.
+
+## Settings
+See the presets for every `day8_*` setting. The API reference for writing resources:
+https://day8.steelhullstudio.nl/docs/api/
+
+## License
+MIT, see [LICENSE](LICENSE). Change and use these files freely, also on closed servers.

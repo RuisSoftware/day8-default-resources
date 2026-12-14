@@ -18,7 +18,7 @@ bare preset and brings its own HUD and systems.
 ## Default resources (`resources/[d8]`)
 | Resource | What it does |
 |---|---|
-| `d8-welcome` | Welcome message and `/help`. Change the texts with `set d8_welcome "..."` and `set d8_help "..."`. |
+| `d8-welcome` | Welcome message and `/help`. Change the texts in its `config.lua`, or set one in day8.cfg: `d8-welcome.Welcome "..."`. |
 | `d8-loadscreen` | The Day8 loading screen with your server name and tips (`loadscreen/config.json`). |
 
 Resource names starting with `d8-` are reserved for official Day8 resources.

@@ -1,10 +1,8 @@
--- d8-welcome: greets players and answers /help.
--- Server owners change the texts with convars in day8.cfg:
---   set d8_welcome "Welcome to my server!"
---   set d8_help "Rules: be nice. Discord: ..."
+-- d8-welcome: greets players and answers /help. Texts: Config in config.lua (see config.default.lua).
 
 local function welcomeText()
-    return GetConvar('d8_welcome', 'Welcome to ' .. GetConvar('sv_hostname', 'this Day8 server') .. '!')
+    if Config.Welcome ~= '' then return Config.Welcome end
+    return 'Welcome to ' .. GetConvar('sv_hostname', 'this Day8 server') .. '!'
 end
 
 AddEventHandler('playerSpawned', function(player, respawnType)
@@ -14,5 +12,5 @@ AddEventHandler('playerSpawned', function(player, respawnType)
 end)
 
 RegisterCommand('help', function(source)
-    SendChatMessage(source, '[e8c08a]' .. GetConvar('d8_help', 'This is a Day8 server. Servers, forum and help: day8.steelhullstudio.nl') .. '[-]')
+    SendChatMessage(source, '[e8c08a]' .. Config.Help .. '[-]')
 end)

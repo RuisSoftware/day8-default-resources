@@ -1,2 +1,4 @@
 day8.secrets.cfg
 *.secrets.cfg
+# Server owners edit config.lua; the defaults are config.default.lua
+resources/**/config.lua

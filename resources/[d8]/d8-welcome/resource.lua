@@ -1,8 +1,7 @@
+-- d8-welcome: Day8 default resource
 name 'd8-welcome'
-version '0.1.0'
+version '0.2.0'
 author 'Steel Hull Studio'
-description 'Day8 default: welcome message and /help'
+description 'Welcome message and /help'
 
-server_scripts {
-    'server/main.lua',
-}
+server_scripts { 'server/*.lua' }

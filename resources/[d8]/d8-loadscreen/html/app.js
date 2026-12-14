@@ -10,7 +10,7 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const fallback = JSON.parse(document.getElementById('day8-fallback').textContent);
-  document.documentElement.style.setProperty('--accent', fallback.accent || '#c2410c');
+  document.documentElement.style.setProperty('--accent', fallback.accent || '#e3541a');
   let tips = fallback.tips || [], tipIndex = 0;
 
   function showTip() {

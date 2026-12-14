@@ -9,8 +9,10 @@
 <script type="application/json" id="day8-fallback">
 {
   "title": "Day8",
+  "hideTitle": true,
+  "background": "img/day8-background.jpg",
   "subtitle": "{server}",
-  "accent": "#c2410c",
+  "accent": "#e3541a",
   "tips": [
     "Type /help in chat for this server's help.",
     "Day8 only loads the mods this server needs; your own mods stay untouched.",
@@ -20,12 +22,9 @@
 </script>
 </head>
 <body>
-  <div class="sky"><div class="moon"></div></div>
-  <svg class="city" viewBox="0 0 1600 240" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 240V150h60v-40h50v60h40V90h70v80h30v-50h60v120h50V60h20v-30h30v30h20v150h40v-70h80v90h30V100h60v140h40v-90h50v40h60V70h90v170h30v-60h50v60h40V120h70v120h50V90h40v150h60v-80h70v80h40V140h70v100z"/>
-  </svg>
+  <div class="bg"></div>
   <main>
-    <h1 class="logo">DAY<span>8</span></h1>
+    <!-- the Day8 logo is part of the background image (top left) -->
     <p class="server" id="server">Connecting…</p>
     <div class="bar"><div class="fill" id="fill"></div></div>
     <p class="status"><span id="status">Starting 7 Days to Die</span> <span id="percent"></span></p>

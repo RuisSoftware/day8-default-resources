@@ -1,4 +1,4 @@
-# Day8 server data
+# Day8 default resources
 
 The default resources and ready-made settings for a [Day8](https://day8.steelhullstudio.nl) server.
 Day8 is a platform for modded 7 Days to Die servers. Copy this repository next to your 7 Days to Die

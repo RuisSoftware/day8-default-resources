@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pause menu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="panel">
+    <h1>DAY<span>8</span></h1>
+    <p class="server" id="server"></p>
+    <nav>
+      <button data-action="resume" class="primary">Resume</button>
+      <button data-action="settings" data-panel="video">Video</button>
+      <button data-action="settings" data-panel="audio">Audio</button>
+      <button data-action="settings" data-panel="controls">Controls</button>
+      <button data-action="settings" data-panel="game">Game</button>
+      <div id="items"></div>
+      <button data-action="quit" class="quit">Quit to desktop</button>
+    </nav>
+    <p class="players" id="players"></p>
+  </aside>
+  <script src="app.js"></script>
+</body>
+</html>

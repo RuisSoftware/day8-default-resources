@@ -19,7 +19,8 @@ bare preset and brings its own HUD and systems.
 | Resource | What it does |
 |---|---|
 | `d8-welcome` | Welcome message and `/help`. Change the texts in its `config.lua`, or set one in day8.cfg: `d8-welcome.Welcome "..."`. |
-| `d8-loadscreen` | The Day8 loading screen with your server name and tips (`loadscreen/config.json`). |
+| `d8-loadscreen` | The Day8 loading screen as an HTML page (`html/`): server name, progress, tips. The reference example for your own loading screen. |
+| `d8-pausemenu` | The pause menu as an HTML page: resume, settings, buttons from other resources, quit to desktop. The reference example for your own pause menu. |
 
 Resource names starting with `d8-` are reserved for official Day8 resources.
 

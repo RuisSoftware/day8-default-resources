@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Day8</title>
+<link rel="stylesheet" href="style.css">
+<!-- Until Day8 renders HTML in the game (NUI), Day8 draws this loading screen itself from the values below.
+     Keep them in step with the page. Paths are relative to this file. -->
+<script type="application/json" id="day8-fallback">
+{
+  "title": "Day8",
+  "subtitle": "{server}",
+  "accent": "#c2410c",
+  "tips": [
+    "Type /help in chat for this server's help.",
+    "Day8 only loads the mods this server needs; your own mods stay untouched.",
+    "The server list and forum are at day8.steelhullstudio.nl."
+  ]
+}
+</script>
+</head>
+<body>
+  <div class="sky"><div class="moon"></div></div>
+  <svg class="city" viewBox="0 0 1600 240" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 240V150h60v-40h50v60h40V90h70v80h30v-50h60v120h50V60h20v-30h30v30h20v150h40v-70h80v90h30V100h60v140h40v-90h50v40h60V70h90v170h30v-60h50v60h40V120h70v120h50V90h40v150h60v-80h70v80h40V140h70v100z"/>
+  </svg>
+  <main>
+    <h1 class="logo">DAY<span>8</span></h1>
+    <p class="server" id="server">Connecting…</p>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <p class="status"><span id="status">Starting 7 Days to Die</span> <span id="percent"></span></p>
+    <ol class="steps" id="steps">
+      <li data-phase="starting">Starting the game</li>
+      <li data-phase="connecting">Connecting</li>
+      <li data-phase="downloading">Server files</li>
+      <li data-phase="loading">Loading the world</li>
+      <li data-phase="spawning">Entering</li>
+    </ol>
+  </main>
+  <footer><span id="tip"></span><span class="credit">Day8 by Steel Hull Studio · 7 Days to Die is a trademark of The Fun Pimps</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

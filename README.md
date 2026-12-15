@@ -22,6 +22,16 @@ bare preset and brings its own HUD and systems.
 | `d8-loadscreen` | The Day8 loading screen as an HTML page (`html/`): server name, progress, tips. The reference example for your own loading screen. |
 | `d8-pausemenu` | The pause menu as an HTML page: resume, settings, buttons from other resources, quit to desktop. The reference example for your own pause menu. |
 
+## Game modes (`resources/[gamemodes]`)
+A Day8 server without a game mode resource is a bare map (`blank`). Ensure one of these, or make your own with
+`day8 new my-mode --template gamemode` (Day8Core 0.7.6+).
+| Resource | What it does |
+|---|---|
+| `d8-vanilla` | 7 Days to Die as the base game plays: zombies, animals, traders, the game HUD and menus. The default preset ensures it. |
+| `d8-blank` | A bare map: no zombies, animals or traders. The base for frameworks such as Outpost Roleplay. |
+
+Single systems can still be switched in day8.cfg (`day8_traders false`) or from Lua (`SetWorldSystem('zombies', true)`).
+
 Resource names starting with `d8-` are reserved for official Day8 resources.
 
 ## Settings

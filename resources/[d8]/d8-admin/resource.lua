@@ -1,6 +1,6 @@
 -- d8-admin: Day8 default resource
 name 'd8-admin'
-version '0.1.1'
+version '0.1.2'
 author 'Steel Hull Studio'
 description 'In-game admin menu: players, teleport, heal, freeze, kick, ban, spectate, fly, noclip, god mode, player names'
 

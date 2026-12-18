@@ -32,7 +32,7 @@ end)
 
 RegisterNUICallback('act', function(d, cb)
     if type(d) == 'table' and type(d.action) == 'string' then
-        TriggerServerEvent('d8-admin:act', d.action, d.target, d.data)
+        TriggerServerEvent('d8-admin:act', d.action, tonumber(d.target) or 0, type(d.data) == 'table' and d.data or {})
     end
     cb({ ok = true })
 end)

@@ -7,6 +7,7 @@ local disableSystems = {
     'inventory', 'crafting', 'workstations', 'skills',
     'character', 'quests', 'map', 'players',
     'xp', 'books', 'party', 'loot',
+    'survival', 'buffs', 'weather',
 }
 
 for _, sys in ipairs(disableSystems) do

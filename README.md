@@ -20,6 +20,7 @@ bare preset and brings its own HUD and systems.
 |---|---|
 | `d8-welcome` | Welcome message and `/help`. Change the texts in its `config.lua`, or set one in day8.cfg: `d8-welcome.Welcome "..."`. |
 | `d8-loadscreen` | The Day8 loading screen as an HTML page (`html/`): server name, progress, tips. The reference example for your own loading screen. |
+| `d8-queue` | A queue for a full server. Waiting players see their place in line on the loading screen; priority by permission (`add_ace group.vip queue.priority.vip allow`), slots kept for priority, and players who crashed come back at the front. Set `Slots` to the players you want in the world and `sv_maxclients` higher (Slots plus the places to wait). `/queue` shows the line to admins. Needs Day8Core 0.7.100+. |
 | `d8-pausemenu` | The pause menu as an HTML page: resume, settings, buttons from other resources, quit to desktop. The reference example for your own pause menu. |
 
 ## Game modes (`resources/[gamemodes]`)

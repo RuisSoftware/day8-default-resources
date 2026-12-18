@@ -1,6 +1,6 @@
 -- d8-loadscreen: Day8 default resource and the reference example for HTML loading screens
 name 'd8-loadscreen'
-version '0.4.1'
+version '0.5.0'
 author 'Steel Hull Studio'
 description 'Loading screen with the server name, progress and tips (HTML)'
 

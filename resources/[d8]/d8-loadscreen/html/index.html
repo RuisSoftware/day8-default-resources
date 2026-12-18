@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Day8</title>
 <link rel="stylesheet" href="style.css">
-<!-- Until Day8 renders HTML in the game (NUI), Day8 draws this loading screen itself from the values below.
+<!-- Day8 draws its own loading screen from these values until this page has drawn, and for players without NUI.
      Keep them in step with the page. Paths are relative to this file. -->
 <script type="application/json" id="day8-fallback">
 {
@@ -12,7 +12,7 @@
   "hideTitle": true,
   "background": "img/day8-background.jpg",
   "subtitle": "{server}",
-  "accent": "#e3541a",
+  "accent": "#e3561a",
   "tips": [
     "Type /help in chat for this server's help.",
     "Day8 only loads the mods this server needs; your own mods stay untouched.",
@@ -22,21 +22,21 @@
 </script>
 </head>
 <body>
-  <div class="bg"></div>
+  <div class="scene"></div>
   <main>
-    <!-- the Day8 logo is part of the background image (top left) -->
-    <p class="server" id="server">Connecting…</p>
-    <div class="bar"><div class="fill" id="fill"></div></div>
-    <p class="status"><span id="status">Starting 7 Days to Die</span> <span id="percent"></span></p>
+    <p class="kicker">Joining <i id="player"></i></p>
+    <h1 id="server">Connecting…</h1>
+    <div class="line"><div class="fill" id="fill"></div></div>
+    <p class="status"><span id="status">Starting 7 Days to Die</span><b id="percent">0%</b></p>
     <ol class="steps" id="steps">
-      <li data-phase="starting">Starting the game</li>
-      <li data-phase="connecting">Connecting</li>
-      <li data-phase="downloading">Server files</li>
-      <li data-phase="loading">Loading the world</li>
-      <li data-phase="spawning">Entering</li>
+      <li data-phase="starting"><i>01</i>Starting the game</li>
+      <li data-phase="connecting"><i>02</i>Connecting</li>
+      <li data-phase="downloading"><i>03</i>Server files</li>
+      <li data-phase="loading"><i>04</i>Loading the world</li>
+      <li data-phase="spawning"><i>05</i>Entering</li>
     </ol>
   </main>
-  <footer><span id="tip"></span><span class="credit">Day8 by Steel Hull Studio · 7 Days to Die is a trademark of The Fun Pimps</span></footer>
+  <footer><p id="tip"></p><p class="credit">Day8 by Steel Hull Studio · 7 Days to Die is a trademark of The Fun Pimps</p></footer>
   <script src="app.js"></script>
 </body>
 </html>

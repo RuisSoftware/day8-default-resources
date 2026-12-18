@@ -3,7 +3,7 @@
 // Day8 sends messages to the page (window "message" events):
 //   { type: 'day8:handover', serverName, playerName, accentColor }
 //   { type: 'day8:progress', phase: 'starting'|'connecting'|'downloading'|'loading'|'spawning', fraction: 0..1, text }
-//   { eventName: 'loadProgress', loadFraction }            (FiveM-style, for screens ported from FiveM)
+//   { eventName: 'loadProgress', loadFraction }            (for loading screens written for other platforms)
 //   { type: 'day8:stage', stages: [{ id, label, detail, seconds, done, count, total }] }
 // The page can call:
 //   Day8.shutdown()      close the loading screen (only needed with loadscreen_manual_shutdown 'yes')
@@ -12,18 +12,19 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const fallback = JSON.parse(document.getElementById('day8-fallback').textContent);
-  document.documentElement.style.setProperty('--accent', fallback.accent || '#e3541a');
+  const accent = (c) => { if (/^#[0-9a-f]{6}$/i.test(c || '')) document.documentElement.style.setProperty('--accent', c); };
+  accent(fallback.accent);
   let tips = fallback.tips || [], tipIndex = 0;
 
   function showTip() {
     if (!tips.length) return;
-    $('tip').textContent = 'Tip: ' + tips[tipIndex % tips.length];
+    $('tip').textContent = tips[tipIndex % tips.length];
     tipIndex++;
   }
   setInterval(showTip, 7000); showTip();
 
   function progress(phase, fraction, text) {
-    $('fill').style.width = Math.max(2, Math.round(fraction * 100)) + '%';
+    $('fill').style.width = Math.max(1, Math.round(fraction * 100)) + '%';
     $('percent').textContent = Math.round(fraction * 100) + '%';
     if (text) $('status').textContent = text;
     let seen = false;
@@ -36,7 +37,11 @@
 
   window.addEventListener('message', (e) => {
     const m = e.data || {};
-    if (m.type === 'day8:handover') $('server').textContent = m.serverName || '';
+    if (m.type === 'day8:handover') {
+      $('server').textContent = m.serverName || '';
+      $('player').textContent = m.playerName ? '· ' + m.playerName : '';
+      accent(m.accentColor);
+    }
     else if (m.type === 'day8:progress') progress(m.phase, m.fraction || 0, m.text);
     else if (m.eventName === 'loadProgress') progress('loading', m.loadFraction || 0);
   });
@@ -55,7 +60,7 @@
   if (!window.Day8) {
     window.Day8 = { shutdown: () => document.body.style.opacity = '0', preview: true };
     const post = (data, ms) => setTimeout(() => window.postMessage(data, '*'), ms);
-    post({ type: 'day8:handover', serverName: 'Preview server', playerName: 'Survivor', resources: [] }, 300);
+    post({ type: 'day8:handover', serverName: 'Preview server', playerName: 'Survivor' }, 300);
     const steps = [['starting', .15, 'Starting 7 Days to Die'], ['connecting', .32, 'Connecting to the server'],
                    ['downloading', .45, 'Downloading server files'], ['loading', .8, 'Loading the world'], ['spawning', .97, 'Entering the world']];
     steps.forEach(([p, f, t], i) => post({ type: 'day8:progress', phase: p, fraction: f, text: t }, 900 + i * 1400));

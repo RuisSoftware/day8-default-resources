@@ -33,6 +33,8 @@ local function settle()
         slots = 8
     end
     reserved = math.max(0, math.min(slots - 1, tonumber(Config.ReservedSlots) or 0))
+    local listed = rawget(_G, 'SetListedMaxPlayers')
+    if listed then listed(slots) end
     print(('%d players in the world%s, %d places to wait (sv_maxclients %d)'):format(slots, reserved > 0 and (' (' .. reserved .. ' kept for priority)') or '', math.max(0, max - slots), max))
 end
 

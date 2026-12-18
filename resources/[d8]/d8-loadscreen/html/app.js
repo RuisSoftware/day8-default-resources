@@ -1,11 +1,13 @@
 // Day8 loading screen (d8-loadscreen): the reference example for HTML loading screens.
 //
 // Day8 sends messages to the page (window "message" events):
-//   { type: 'day8:handover', serverName, playerName, maxPlayers, resources: [{ name, size }] }
+//   { type: 'day8:handover', serverName, playerName, accentColor }
 //   { type: 'day8:progress', phase: 'starting'|'connecting'|'downloading'|'loading'|'spawning', fraction: 0..1, text }
 //   { eventName: 'loadProgress', loadFraction }            (FiveM-style, for screens ported from FiveM)
+//   { type: 'day8:stage', stages: [{ id, label, detail, seconds, done, count, total }] }
 // The page can call:
 //   Day8.shutdown()      close the loading screen (only needed with loadscreen_manual_shutdown 'yes')
+//   Day8.ready()         the page has drawn (sent on load); Day8's own loading screen then steps aside
 // Opened in a normal browser (no Day8), the page plays a short preview so it can be designed without the game.
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -39,7 +41,17 @@
     else if (m.eventName === 'loadProgress') progress('loading', m.loadFraction || 0);
   });
 
-  // Preview in a normal browser: Day8 provides window.Day8 in the game.
+  // In the game the NUI engine gives the page GetParentResourceName(); Day8.shutdown() and Day8.ready() ("the page has
+  // drawn", so Day8's own screen can step aside) go through Day8's built-in callback __day8_loadscreen.
+  if (!window.Day8 && typeof GetParentResourceName === 'function') {
+    const call = (data) => fetch('https://' + GetParentResourceName() + '/__day8_loadscreen', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).catch(() => {});
+    window.Day8 = { shutdown: () => call({ shutdown: true }), ready: () => call({ ready: true }) };
+    const ready = () => requestAnimationFrame(() => window.Day8.ready());
+    if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready);
+  }
+
+  // Preview in a normal browser: no GetParentResourceName, so no game.
   if (!window.Day8) {
     window.Day8 = { shutdown: () => document.body.style.opacity = '0', preview: true };
     const post = (data, ms) => setTimeout(() => window.postMessage(data, '*'), ms);

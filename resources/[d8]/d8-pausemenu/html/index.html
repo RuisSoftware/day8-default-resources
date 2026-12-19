@@ -5,20 +5,23 @@
 <title>Pause menu</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="closed">
   <aside class="panel">
-    <h1>DAY<span>8</span></h1>
-    <p class="server" id="server"></p>
+    <p class="kicker">Paused <i id="player"></i></p>
+    <h1 id="server">Day8</h1>
     <nav>
-      <button data-action="resume" class="primary">Resume</button>
-      <button data-action="settings" data-panel="video">Video</button>
-      <button data-action="settings" data-panel="audio">Audio</button>
-      <button data-action="settings" data-panel="controls">Controls</button>
-      <button data-action="settings" data-panel="game">Game</button>
+      <button data-action="resume" class="solid">Resume</button>
       <div id="items"></div>
+      <p class="label">Settings</p>
+      <div class="grid">
+        <button data-action="settings" data-panel="video">Video</button>
+        <button data-action="settings" data-panel="audio">Audio</button>
+        <button data-action="settings" data-panel="controls">Controls</button>
+        <button data-action="settings" data-panel="game">Game</button>
+      </div>
       <button data-action="quit" class="quit">Quit to desktop</button>
     </nav>
-    <p class="players" id="players"></p>
+    <footer><span id="players"></span><span class="credit">DAY<b>8</b></span></footer>
   </aside>
   <script src="app.js"></script>
 </body>

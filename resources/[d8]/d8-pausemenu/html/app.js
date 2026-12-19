@@ -56,6 +56,6 @@
     window.Day8 = { resume: () => log('resume'), openSettings: (p) => log('settings ' + p), pressItem: (id) => log('item ' + id), quit: () => log('quit'), state: () => Promise.resolve(null), preview: true };
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape') Day8.resume(); });
     window.postMessage({ type: 'day8:pausemenu', open: true, serverName: 'Preview server', playerName: 'Survivor', players: 3, maxPlayers: 16,
-      items: [{ id: 'orp:character', label: 'Character', resource: 'orp-core' }, { id: 'orp:bank', label: 'Bank', resource: 'orp-bank' }] }, '*');
+      items: [{ id: 'rules', label: 'Server rules', resource: 'my-rules' }] }, '*');
   }
 })();

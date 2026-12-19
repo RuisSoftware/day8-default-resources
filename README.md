@@ -2,7 +2,7 @@
 
 The default resources and ready-made settings for a [Day8](https://day8.steelhullstudio.nl) server.
 Day8 is a platform for modded 7 Days to Die servers. Copy this repository next to your 7 Days to Die
-dedicated server, the way FiveM servers start from cfx-server-data.
+dedicated server as the starting point for your own.
 
 ## Presets
 Pick one, copy it to `day8.cfg` next to the server executable, and change it as you like:
